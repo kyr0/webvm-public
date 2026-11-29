@@ -1,0 +1,34 @@
+WebVM serves seven firmware images. Each is a build of SeaBIOS, which its authors publish under the GNU Lesser
+General Public License, version 3 (and the GNU General Public License, version 3, that it extends). The licence
+texts are in reference/vendor/seabios-1.17.0/COPYING.LESSER and COPYING of the project.
+
+bios.bin
+  SeaBIOS 1.10.2-20180915_140957-localhost.localdomain, as JSLinux ships it. The Windows 2000, Windows 98 and Linux
+  presets start with it. Built without floppy support.
+  Source: https://www.seabios.org, tag rel-1.10.2.
+
+seabios-1.17.bin
+  SeaBIOS rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org, the pc-bios/bios.bin of QEMU 11.1.3. The FreeDOS preset
+  starts with it: it boots from the floppy controller.
+  Source: reference/vendor/seabios-1.17.0 of the project (the tree QEMU 11.1.3 builds it from, .version
+  rel-1.17.0-0-gb52ca86e), and https://www.seabios.org, tag rel-1.17.0.
+
+vgabios.bin
+  SeaVGABIOS 1.10.2-20170806_143954-localhost.localdomain, as JSLinux ships it. The presets with the display "vga" use it.
+  Source: https://www.seabios.org, tag rel-1.10.2.
+
+vgabios-cirrus.bin
+  SeaVGABIOS rel-1.17.0 built with CONFIG_VGA_CIRRUS, the pc-bios/vgabios-cirrus.bin of QEMU 11.1.3. The Windows 98
+  preset uses it with the display "cirrus" (a Cirrus Logic CL-GD5446, emulator/src/machine/cirrus_vga.c).
+  Source: reference/vendor/seabios-1.17.0 of the project (vgasrc/clext.c holds the Cirrus support), and
+  https://www.seabios.org, tag rel-1.17.0.
+
+webvm-bios.bin
+  WebVMBios: SeaBIOS rel-1.17.0-0-gb52ca86e-WebVMBios, built by tools/build/firmware.py from bios/seabios with
+  bios/config/webvm-bios.config (no boot menu). Every preset starts with it since 2026-11-14.
+  Source: bios/seabios of the project (SeaBIOS 1.17.0), and https://www.seabios.org, tag rel-1.17.0.
+
+webvm-vgabios.bin, webvm-vgabios-cirrus.bin
+  WebVMVGABios: SeaVGABIOS rel-1.17.0-0-gb52ca86e-WebVMBios for the Bochs VGA and for the Cirrus CL-GD5446, built
+  the same way with bios/config/webvm-vgabios.config and webvm-vgabios-cirrus.config.
+  Source: bios/seabios of the project (vgasrc/), and https://www.seabios.org, tag rel-1.17.0.
