@@ -1,8 +1,7 @@
 {
-  "lanRooms": false,
-  "relayServer": false,
-  "presetMachines": false,
-  "internetByDefault": true,
-  "welcome": true,
-  "localServer": "http://127.0.0.1:18760"
+  "lanRooms": true,
+  "relayServer": true,
+  "presetMachines": true,
+  "internetByDefault": false,
+  "welcome": false
 }

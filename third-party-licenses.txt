@@ -1,5 +1,6 @@
-The pages of WebVM (desktop.js, desktop.css, vm.js, svga3d-gpu.js, svga3d-renderer.js, snapshot-worker.js and the
-brotli-*.wasm it loads) bundle these packages. Each keeps its licence, and a package's notices of the code built into it follow it.
+The pages of WebVM (desktop.js, desktop.css, vm.js, svga3d-gpu.js, svga3d-renderer.js, voodoo3-renderer.js,
+snapshot-worker.js and the brotli-*.wasm it loads) bundle these packages. Each keeps its licence, and a package's notices of the code
+built into it follow it.
 
 == defuss-brotli 0.4.0 (MIT) ==
 
@@ -500,7 +501,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-== emulator/web/native-clock.ts: code copied from another project ==
+== emulator/web/midi-fx.ts, emulator/web/native-clock.ts: code copied from another project ==
 
 Copyright (c) 2026 Aron Homberg
 

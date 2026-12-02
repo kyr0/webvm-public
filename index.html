@@ -13,7 +13,7 @@
   } catch {}
 </script>
 <link rel="stylesheet" href="./desktop.css">
-<script src="./isolation.js" data-entry="./desktop.js"></script>
+<script type="module" src="./desktop.js"></script>
 </head>
 <body>
 <!--
@@ -32,6 +32,8 @@
   <div class="window-desktop os-desktop border-layout-center">
     <div class="os-surface" data-context-menu="desktop-menu" aria-label="Desktop" data-i18n-aria-label-en="Desktop"
       data-i18n-aria-label-de="Desktop">
+      <!-- The build's number (build.json's build; shell.ts): under the windows, in the top right corner. -->
+      <div class="os-build" data-build-id aria-hidden="true"></div>
       <div class="os-icons" role="listbox" aria-label="Machines" data-i18n-aria-label-en="Machines"
         data-i18n-aria-label-de="Maschinen" data-icon-list></div>
     </div>
@@ -137,7 +139,23 @@
             plays or moves, the machine can skip the wait.</p>
           <div class="os-set-row"><span><strong data-i18n-target="proc-count">Processors</strong><small
             data-i18n-target="proc-count-d">One processor, run by the emulator in WebAssembly</small></span><span
-            class="cp-value">1</span></div>
+            class="cp-value" data-cp-processors>1</span></div>
+          <!-- The threads and the JIT of this machine's page (store.ts, Machine.threads and Machine.jit; the human's
+               request of 2026-12-02): host settings, not the guest's hardware, so another machine keeps its own. -->
+          <label class="os-set-row" for="cp-threads" data-cp-threads-row><span><strong
+            data-i18n-target="proc-threads">Threads</strong><small data-i18n-target="proc-threads-d">Threads of this
+            computer that share the graphics card's drawing with the machine's own. Takes effect when the machine
+            starts</small></span><span
+            class="cp-inline"><input class="slider" id="cp-threads" type="range" min="1" max="4" step="1" value="1"
+            data-cp-threads aria-label="Threads" data-i18n-aria-label-en="Threads" data-i18n-aria-label-de="Threads"><span
+            class="cp-value" data-cp-threads-value>1</span></span></label>
+          <p class="cp-note" data-cp-threads-off hidden data-i18n-target="proc-threads-off">This page's build has no threads.
+            A build with them: make browser THREADS=1.</p>
+          <label class="os-set-row" for="cp-jit"><span><strong data-i18n-target="proc-jit">JIT</strong><small
+            data-i18n-target="proc-jit-d">Translates the guest's frequent code into WebAssembly. Off, every instruction is
+            interpreted: much slower, for comparisons. Takes effect at once</small></span><input class="switch"
+            type="checkbox" role="switch" id="cp-jit" data-cp-jit></label>
+          <p class="cp-note" data-cp-jit-off hidden data-i18n-target="proc-jit-off">This page's build has no JIT.</p>
           <label class="os-set-row" for="cp-skip-idle"><span><strong data-i18n-target="proc-skip">Skip idle
             waits</strong><small data-i18n-target="proc-skip-d">Windows starts and shuts down faster. The guest's clock
             may then run up to two minutes ahead</small></span><input class="switch" type="checkbox" role="switch"
@@ -209,6 +227,11 @@
             data-i18n-target="disp-vsync-d">Imitates NVIDIA FastSync/FreeSync in effect. May speed up old DOS games that
             pace their frame rate on V-Sync.</small></span><input class="switch"
             type="checkbox" role="switch" id="cp-display-vsync" data-field="display0.vsync"></label>
+          <label class="os-set-row" for="cp-display-gpu"><span><strong data-i18n-target="disp-gpu">GPU
+            acceleration</strong><small data-i18n-target="disp-gpu-d">The 3D of the Voodoo3 and of the VMware SVGA II on
+            this computer's graphics chip (WebGPU). Off, the Voodoo3 draws its 3D with the processor and the SVGA II draws
+            none. Takes effect when the machine starts</small></span><input class="switch" type="checkbox" role="switch"
+            id="cp-display-gpu" data-cp-gpu></label>
           <p class="field-error" data-error-for="display0" hidden></p>
         </div>
 
@@ -1043,6 +1066,25 @@
     </form>
   </dialog>
 
+  <!-- A running machine's setting that takes effect when it starts (config-window.ts: the threads and GPU acceleration):
+       Restart stores what the guest wrote and starts this machine again; Later keeps it running as it is. The other
+       machines and the page go on. -->
+  <dialog id="machine-restart-dialog" class="dialog" data-size="sm" role="alertdialog" aria-modal="true"
+    aria-labelledby="machine-restart-title" aria-describedby="machine-restart-text">
+    <form class="dialog-content" method="dialog" data-machine-restart-form>
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="machine-restart-title" data-i18n-target="machine-restart-title">Restart the machine?</h2>
+        <p class="dialog-description" id="machine-restart-text" data-i18n-target="machine-restart-text">The new setting
+          takes effect when the machine starts again. A restart stores what the guest wrote to its disks, turns the machine
+          off and starts it again; what is open in the guest and not saved is lost. The other machines go on.</p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" type="button" data-dialog-close data-i18n-target="machine-restart-later">Later</button>
+        <button class="btn" type="submit" data-machine-restart-confirm data-i18n-target="machine-restart-now">Restart now</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- A running machine's window, stamped per start (desktop/vm-window.ts). -->
   <template id="vm-window-template">
     <dialog class="window vm-window" data-resizable>
@@ -1321,6 +1363,7 @@
     <span data-msg="device-n" data-i18n-target="msg-device-n">Device</span>
     <span data-msg="no-sink" data-i18n-target="msg-no-sink">This browser cannot choose a speaker</span>
     <span data-msg="midi-sb128" data-i18n-target="msg-midi-sb128">SoundBlaster 128</span>
+    <span data-msg="midi-sb128-ecw" data-i18n-target="msg-midi-sb128-ecw">SoundBlaster 128 (ECW)</span>
     <span data-msg="midi-sb16" data-i18n-target="msg-midi-sb16">SoundBlaster 16</span>
     <span data-msg="midi-awe32" data-i18n-target="msg-midi-awe32">SoundBlaster AWE32</span>
     <span data-msg="no-midi" data-i18n-target="msg-no-midi">No MIDI devices: this browser has no Web MIDI, or it was refused</span>
@@ -1652,6 +1695,18 @@
   <template data-i18n-for="proc-count-d" data-i18n-locale="en">One processor, run by the emulator in WebAssembly</template>
   <template data-i18n-for="proc-count-d" data-i18n-locale="de">Ein Prozessor, vom Emulator in WebAssembly
     ausgeführt</template>
+  <template data-i18n-for="proc-threads" data-i18n-locale="en">Threads</template>
+  <template data-i18n-for="proc-threads" data-i18n-locale="de">Threads</template>
+  <template data-i18n-for="proc-threads-d" data-i18n-locale="en">Threads of this computer that share the graphics card's drawing with the machine's own. Takes effect when the machine starts</template>
+  <template data-i18n-for="proc-threads-d" data-i18n-locale="de">Threads dieses Computers, die das Zeichnen der Grafikkarte mit dem eigenen der Maschine teilen. Wirkt beim Start der Maschine</template>
+  <template data-i18n-for="proc-threads-off" data-i18n-locale="en">This page's build has no threads. A build with them: make browser THREADS=1.</template>
+  <template data-i18n-for="proc-threads-off" data-i18n-locale="de">Der Build dieser Seite hat keine Threads. Ein Build mit ihnen: make browser THREADS=1.</template>
+  <template data-i18n-for="proc-jit" data-i18n-locale="en">JIT</template>
+  <template data-i18n-for="proc-jit" data-i18n-locale="de">JIT</template>
+  <template data-i18n-for="proc-jit-d" data-i18n-locale="en">Translates the guest's frequent code into WebAssembly. Off, every instruction is interpreted: much slower, for comparisons. Takes effect at once</template>
+  <template data-i18n-for="proc-jit-d" data-i18n-locale="de">Übersetzt den häufigen Code des Gasts in WebAssembly. Aus wird jeder Befehl interpretiert: viel langsamer, für Vergleiche. Wirkt sofort</template>
+  <template data-i18n-for="proc-jit-off" data-i18n-locale="en">This page's build has no JIT.</template>
+  <template data-i18n-for="proc-jit-off" data-i18n-locale="de">Der Build dieser Seite hat keinen JIT.</template>
   <template data-i18n-for="help-memory" data-i18n-locale="en">The guest sees this much memory.
             Windows 2000 wants at least 64 MiB, Windows 98 32 MiB, FreeDOS 4 MiB. The emulator's guest window holds
             at most 512 MiB.</template>
@@ -1721,6 +1776,10 @@
             pace their frame rate on V-Sync.</template>
   <template data-i18n-for="disp-vsync-d" data-i18n-locale="de">Wirkt wie NVIDIA FastSync/FreeSync. Kann alte DOS-Spiele beschleunigen, die
             ihre Bildrate an V-Sync ausrichten.</template>
+  <template data-i18n-for="disp-gpu" data-i18n-locale="en">GPU acceleration</template>
+  <template data-i18n-for="disp-gpu" data-i18n-locale="de">GPU-Beschleunigung</template>
+  <template data-i18n-for="disp-gpu-d" data-i18n-locale="en">The 3D of the Voodoo3 and of the VMware SVGA II on this computer's graphics chip (WebGPU). Off, the Voodoo3 draws its 3D with the processor and the SVGA II draws none. Takes effect when the machine starts</template>
+  <template data-i18n-for="disp-gpu-d" data-i18n-locale="de">Das 3D der Voodoo3 und der VMware SVGA II auf dem Grafikchip dieses Computers (WebGPU). Aus zeichnet die Voodoo3 ihr 3D mit dem Prozessor und die SVGA II keines. Wirkt beim Start der Maschine</template>
   <template data-i18n-for="help-network" data-i18n-locale="en">Windows and DOS get a Realtek
             RTL8029, a PCI NE2000 that Windows installs by itself; Linux gets virtio-net. The card's frames reach
             the machine's page; a network between the desktop's machines comes next.</template>
@@ -2213,6 +2272,14 @@
   <template data-i18n-for="shared-move-cancel" data-i18n-locale="de">Abbrechen</template>
   <template data-i18n-for="shared-move-confirm" data-i18n-locale="en">Restart</template>
   <template data-i18n-for="shared-move-confirm" data-i18n-locale="de">Neu starten</template>
+  <template data-i18n-for="machine-restart-title" data-i18n-locale="en">Restart the machine?</template>
+  <template data-i18n-for="machine-restart-title" data-i18n-locale="de">Maschine neu starten?</template>
+  <template data-i18n-for="machine-restart-text" data-i18n-locale="en">The new setting takes effect when the machine starts again. A restart stores what the guest wrote to its disks, turns the machine off and starts it again; what is open in the guest and not saved is lost. The other machines go on.</template>
+  <template data-i18n-for="machine-restart-text" data-i18n-locale="de">Die neue Einstellung wirkt, wenn die Maschine wieder startet. Ein Neustart speichert, was der Gast auf seine Festplatten schrieb, schaltet die Maschine aus und startet sie neu; was im Gast offen und nicht gespeichert ist, geht verloren. Die anderen Maschinen laufen weiter.</template>
+  <template data-i18n-for="machine-restart-later" data-i18n-locale="en">Later</template>
+  <template data-i18n-for="machine-restart-later" data-i18n-locale="de">Später</template>
+  <template data-i18n-for="machine-restart-now" data-i18n-locale="en">Restart now</template>
+  <template data-i18n-for="machine-restart-now" data-i18n-locale="de">Jetzt neu starten</template>
   <template data-i18n-for="msg-shared-snapshot" data-i18n-locale="en">A snapshot keeps the disk as it was saved; its files show here as the machine left them.</template>
   <template data-i18n-for="msg-shared-snapshot" data-i18n-locale="de">Ein Schnappschuss behält die Festplatte, wie sie gespeichert wurde; hier stehen die Dateien, wie die Maschine sie hinterließ.</template>
   <template data-i18n-for="msg-shared-unreadable" data-i18n-locale="en">The guest formatted the disk with a file system this page cannot read (only FAT16 and FAT32).</template>
@@ -2705,6 +2772,8 @@
   <template data-i18n-for="msg-no-sink" data-i18n-locale="de">Dieser Browser kann keinen Lautsprecher wählen</template>
   <template data-i18n-for="msg-midi-sb128" data-i18n-locale="en">SoundBlaster 128</template>
   <template data-i18n-for="msg-midi-sb128" data-i18n-locale="de">SoundBlaster 128</template>
+  <template data-i18n-for="msg-midi-sb128-ecw" data-i18n-locale="en">SoundBlaster 128 (ECW)</template>
+  <template data-i18n-for="msg-midi-sb128-ecw" data-i18n-locale="de">SoundBlaster 128 (ECW)</template>
   <template data-i18n-for="msg-midi-sb16" data-i18n-locale="en">SoundBlaster 16</template>
   <template data-i18n-for="msg-midi-sb16" data-i18n-locale="de">SoundBlaster 16</template>
   <template data-i18n-for="msg-midi-awe32" data-i18n-locale="en">SoundBlaster AWE32</template>
