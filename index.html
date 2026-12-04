@@ -232,6 +232,13 @@
             this computer's graphics chip (WebGPU). Off, the Voodoo3 draws its 3D with the processor and the SVGA II draws
             none. Takes effect when the machine starts</small></span><input class="switch" type="checkbox" role="switch"
             id="cp-display-gpu" data-cp-gpu></label>
+          <label class="os-set-row" for="cp-display-fps"><span><strong data-i18n-target="disp-fps">Optimization
+            target</strong><small data-i18n-target="disp-fps-d">How far the Voodoo3 may draw ahead of this computer's
+            graphics chip. Stable min. FPS: one frame, so the frames stay even where the chip is the limit. Average FPS:
+            two frames, more frames on average but more uneven. Takes effect at once</small></span><select
+            class="select cp-select" id="cp-display-fps" data-cp-fps-target><option value="stable"
+            data-i18n-target="disp-fps-stable">Max. stable min. FPS</option><option value="average"
+            data-i18n-target="disp-fps-average">Max. average FPS</option></select></label>
           <p class="field-error" data-error-for="display0" hidden></p>
         </div>
 
@@ -1847,6 +1854,14 @@
   <template data-i18n-for="disp-gpu" data-i18n-locale="de">GPU-Beschleunigung</template>
   <template data-i18n-for="disp-gpu-d" data-i18n-locale="en">The 3D of the Voodoo3 and of the VMware SVGA II on this computer's graphics chip (WebGPU). Off, the Voodoo3 draws its 3D with the processor and the SVGA II draws none. Takes effect when the machine starts</template>
   <template data-i18n-for="disp-gpu-d" data-i18n-locale="de">Das 3D der Voodoo3 und der VMware SVGA II auf dem Grafikchip dieses Computers (WebGPU). Aus zeichnet die Voodoo3 ihr 3D mit dem Prozessor und die SVGA II keines. Wirkt beim Start der Maschine</template>
+  <template data-i18n-for="disp-fps" data-i18n-locale="en">Optimization target</template>
+  <template data-i18n-for="disp-fps" data-i18n-locale="de">Optimierungsziel</template>
+  <template data-i18n-for="disp-fps-d" data-i18n-locale="en">How far the Voodoo3 may draw ahead of this computer's graphics chip. Stable min. FPS: one frame, so the frames stay even where the chip is the limit. Average FPS: two frames, more frames on average but more uneven. Takes effect at once</template>
+  <template data-i18n-for="disp-fps-d" data-i18n-locale="de">Wie weit die Voodoo3 dem Grafikchip dieses Computers vorauszeichnen darf. Stabile Min.-FPS: ein Bild, so bleiben die Bilder gleichmäßig, wo der Chip bremst. Durchschnittliche FPS: zwei Bilder, im Mittel mehr Bilder, aber ungleichmäßiger. Wirkt sofort</template>
+  <template data-i18n-for="disp-fps-stable" data-i18n-locale="en">Max. stable min. FPS</template>
+  <template data-i18n-for="disp-fps-stable" data-i18n-locale="de">Max. stabile Min.-FPS</template>
+  <template data-i18n-for="disp-fps-average" data-i18n-locale="en">Max. average FPS</template>
+  <template data-i18n-for="disp-fps-average" data-i18n-locale="de">Max. durchschnittliche FPS</template>
   <template data-i18n-for="help-network" data-i18n-locale="en">Windows and DOS get a Realtek
             RTL8029, a PCI NE2000 that Windows installs by itself; Linux gets virtio-net. The card's frames reach
             the machine's page; a network between the desktop's machines comes next.</template>
