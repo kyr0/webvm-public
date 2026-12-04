@@ -301,7 +301,9 @@ the licence texts they refer to.
  * receives every payload through 5658h. The replies follow it and v64's src/vmware.js (commit 6448e1f3): "1 " for
  * logs, guest information set, tools' capabilities and version; "1 <value>" or "0 No value found" for guest information
  * read; "0 Unknown command" for the rest. Host-to-guest commands (the "TCLO" protocol) are not offered: opening such a
- * channel fails, as on both.
+ * channel fails, as on both. The page sets guest information as well (vmware_guestinfo_host_set, the export
+ * guestinfo_set): the machine's computer name on the LAN, which WebVM's guest agent reads by "info-get" (the human's
+ * design of 2026-12-03; emulator/web/guest-info.ts).
  *
  * The clipboard (the human's request of 2026-11-26): VMware's legacy copy and paste, commands 6 to 9 of open-vm-tools'
  * backdoor_def.h (BDOOR_CMD_GETSELLENGTH, GETNEXTPIECE, SETSELLENGTH, SETNEXTPIECE), four bytes a command, through

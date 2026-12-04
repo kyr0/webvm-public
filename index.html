@@ -294,6 +294,19 @@
             card</strong><small data-i18n-target="net-card-d">The card; no network between machines
             yet</small></span><input class="switch" type="checkbox" role="switch" id="cp-network"
             data-field="eth0"></label>
+          <!-- The machine's computer name on the LAN (store.ts, Machine.computerName; lan/computer-names.ts; the
+               human's request of 2026-12-03): the desktop chooses a free one unless the user fixes one here. -->
+          <label class="os-set-row" for="cp-computer-fixed"><span><strong data-i18n-target="net-name-fixed">Fixed
+            computer name</strong><small data-i18n-target="net-name-fixed-d">Off, the desktop gives the machine a
+            free name of Alpha, Bravo, Charlie, Delta, Echo, Foxtrot, Tango and Zulu on its network. Windows takes it
+            through WEBVMCLP.EXE of the guest tools CD and asks to restart</small></span><input class="switch"
+            type="checkbox" role="switch" id="cp-computer-fixed" data-cp-computer-fixed></label>
+          <label class="label" for="cp-computer-name" data-i18n-target="net-name">Computer name</label>
+          <input class="input" id="cp-computer-name" autocomplete="off" spellcheck="false" maxlength="15"
+            data-cp-computer-name placeholder="Chosen at the next start"
+            data-i18n-placeholder-en="Chosen at the next start" data-i18n-placeholder-de="Wird beim nächsten Start gewählt">
+          <p class="cp-note" data-cp-computer-error hidden data-i18n-target="net-name-error">1 to 15 letters, digits and
+            dashes, starting with a letter or a digit.</p>
         </div>
 
         <div class="cp-page" data-cp-page="floppy" hidden>
@@ -592,64 +605,111 @@
   </div>
 
     <div class="resizer border-layout-east" data-min="256" data-max="560">
-      <section class="card panel os-rooms" id="rooms-panel" aria-labelledby="rooms-title" style="width: 20rem"
-        data-minimized data-transport="webrtc">
-        <header class="panel-header">
-          <i data-lucide="network" class="panel-icon" aria-hidden="true"></i>
-          <h2 class="panel-title" id="rooms-title" data-i18n-target="rooms-title">LAN rooms</h2>
-          <div class="panel-tools">
-            <label class="swap panel-minimize"><input type="checkbox" checked aria-label="Minimize LAN rooms"
-                data-i18n-aria-label-en="Minimize LAN rooms" data-i18n-aria-label-de="LAN-Räume einklappen"
-              ><span class="swap-off"><i data-lucide="chevron-up"></i></span
-              ><span class="swap-on"><i data-lucide="chevron-down"></i></span></label>
-          </div>
-        </header>
-        <div class="panel-body os-rooms-body">
-          <p class="os-rooms-note" data-i18n-target="rooms-intro">The machines share their LAN with desktops in other
-            browsers and on other computers that join the same room with its password.</p>
-          <form class="os-rooms-form" data-rooms-form>
-            <label class="label" for="rooms-transport" data-i18n-target="rooms-transport">Connection</label>
-            <select class="select" id="rooms-transport" data-rooms-field="transport"
-              ><option value="webrtc" data-i18n-target="rooms-webrtc">WebRTC: from browser to browser</option
-              ><option value="hub" data-i18n-target="rooms-hub">Server: through the server's hub</option></select>
-            <label class="label" for="rooms-server" data-i18n-target="rooms-server">Server</label>
-            <input class="input" id="rooms-server" data-rooms-field="server" autocomplete="off" spellcheck="false"
-              placeholder="This desktop's server" data-i18n-placeholder-en="This desktop's server"
-              data-i18n-placeholder-de="Der Server dieses Desktops">
-            <label class="label" for="rooms-stun" data-rooms-webrtc data-i18n-target="rooms-stun">STUN server</label>
-            <input class="input" id="rooms-stun" data-rooms-field="stun" data-rooms-webrtc autocomplete="off"
-              spellcheck="false" placeholder="None: computers of one network only"
-              data-i18n-placeholder-en="None: computers of one network only"
-              data-i18n-placeholder-de="Keiner: nur Rechner eines Netzes">
-            <label class="label" for="rooms-nickname" data-i18n-target="rooms-nickname">Your name</label>
-            <input class="input" id="rooms-nickname" data-rooms-field="nickname" maxlength="32" autocomplete="nickname">
-            <label class="label" for="rooms-room" data-i18n-target="rooms-room">Room</label>
-            <div class="os-rooms-row">
-              <input class="input" id="rooms-room" data-rooms-field="room" required maxlength="64" autocomplete="off"
-                spellcheck="false">
-              <button class="btn" type="button" data-variant="outline" data-size="icon" data-rooms-refresh
-                aria-label="List the server's rooms" data-i18n-aria-label-en="List the server's rooms"
-                data-i18n-aria-label-de="Räume des Servers anzeigen"><i data-lucide="refresh-cw"></i></button>
+      <!-- The room's people on top, always open, and its chat below (the human's design of 2026-12-03; rooms.ts) -->
+      <div class="border-layout-stack os-rooms-stack" style="width: 20rem" aria-label="LAN room and chat"
+        data-i18n-aria-label-en="LAN room and chat" data-i18n-aria-label-de="LAN-Raum und Chat">
+        <section class="card panel os-rooms" id="rooms-panel" aria-labelledby="rooms-title" data-transport="webrtc"
+          data-minimized data-min="160">
+          <header class="panel-header">
+            <i data-lucide="network" class="panel-icon" aria-hidden="true"></i>
+            <h2 class="panel-title" id="rooms-title" data-i18n-target="rooms-title">LAN rooms</h2>
+            <div class="panel-tools">
+              <label class="swap panel-minimize"><input type="checkbox" checked aria-label="Minimize LAN rooms"
+                  data-i18n-aria-label-en="Minimize LAN rooms" data-i18n-aria-label-de="LAN-Räume einklappen"
+                ><span class="swap-off"><i data-lucide="chevron-up"></i></span
+                ><span class="swap-on"><i data-lucide="chevron-down"></i></span></label>
             </div>
-            <ul class="os-rooms-list" data-rooms-list aria-label="The server's rooms"
-              data-i18n-aria-label-en="The server's rooms" data-i18n-aria-label-de="Räume des Servers"></ul>
-            <label class="label" for="rooms-password" data-i18n-target="rooms-password">Password</label>
-            <input class="input" id="rooms-password" type="password" required minlength="8"
-              autocomplete="new-password" data-rooms-password>
-            <button class="btn" type="submit" data-rooms-join
-              ><i data-lucide="log-in"></i> <span data-i18n-target="rooms-join">Join or create</span></button>
-          </form>
-          <p class="os-rooms-status" data-rooms-status aria-live="polite"></p>
-          <div class="os-rooms-in" data-rooms-in hidden>
-            <h3 class="os-rooms-heading" data-i18n-target="rooms-peers">Desktops in the room</h3>
-            <ul class="os-rooms-peers" data-rooms-peers></ul>
-            <button class="btn" type="button" data-variant="outline" data-rooms-leave
-              ><i data-lucide="log-out"></i> <span data-i18n-target="rooms-leave">Leave the room</span></button>
+          </header>
+          <div class="panel-body os-rooms-body">
+            <p class="os-rooms-status" data-rooms-status aria-live="polite"></p>
+            <!-- out of a room: one click into the open room, or the form of any other (the human's design of 2026-12-03) -->
+            <div class="os-rooms-choose" data-rooms-choose>
+              <p class="os-rooms-note" data-i18n-target="rooms-intro">The machines share their LAN with the desktops in
+                the same room, in other browsers and on other computers.</p>
+              <!-- the signalling server wants a name of 1 to 64 characters (the human's report of 2026-12-03) -->
+              <form class="os-rooms-quick" data-rooms-quick-form>
+                <label class="label" for="rooms-quick-name" data-i18n-target="rooms-quick-name">Your name</label>
+                <input class="input" id="rooms-quick-name" data-rooms-quick-name required maxlength="32"
+                  autocomplete="nickname">
+                <button class="btn" type="submit" data-rooms-quick
+                  ><i data-lucide="zap"></i> <span data-i18n-target="rooms-quick">Quick Connect (WebRTC)</span></button>
+              </form>
+              <button class="btn" type="button" data-variant="outline" data-rooms-custom
+                ><i data-lucide="settings-2"></i> <span data-i18n-target="rooms-custom">Custom</span></button>
+            </div>
+            <form class="os-rooms-form" id="rooms-form" data-rooms-form hidden>
+              <label class="label" for="rooms-transport" data-i18n-target="rooms-transport">Connection</label>
+              <select class="select" id="rooms-transport" data-rooms-field="transport"
+                ><option value="webrtc" data-i18n-target="rooms-webrtc">WebRTC: from browser to browser</option
+                ><option value="hub" data-i18n-target="rooms-hub">Server: through the server's hub</option></select>
+              <label class="label" for="rooms-server" data-i18n-target="rooms-server">Server</label>
+              <input class="input" id="rooms-server" data-rooms-field="server" autocomplete="off" spellcheck="false"
+                placeholder="This desktop's server" data-i18n-placeholder-en="This desktop's server"
+                data-i18n-placeholder-de="Der Server dieses Desktops">
+              <label class="label" for="rooms-stun" data-rooms-webrtc data-i18n-target="rooms-stun">STUN server</label>
+              <input class="input" id="rooms-stun" data-rooms-field="stun" data-rooms-webrtc autocomplete="off"
+                spellcheck="false" placeholder="None: computers of one network only"
+                data-i18n-placeholder-en="None: computers of one network only"
+                data-i18n-placeholder-de="Keiner: nur Rechner eines Netzes">
+              <label class="label" for="rooms-nickname" data-i18n-target="rooms-nickname">Your name</label>
+              <input class="input" id="rooms-nickname" data-rooms-field="nickname" required maxlength="32"
+                autocomplete="nickname">
+              <label class="label" for="rooms-room" data-i18n-target="rooms-room">Room</label>
+              <div class="os-rooms-row">
+                <input class="input" id="rooms-room" data-rooms-field="room" required maxlength="64" autocomplete="off"
+                  spellcheck="false">
+                <button class="btn" type="button" data-variant="outline" data-size="icon" data-rooms-refresh
+                  aria-label="List the server's rooms" data-i18n-aria-label-en="List the server's rooms"
+                  data-i18n-aria-label-de="Räume des Servers anzeigen"><i data-lucide="refresh-cw"></i></button>
+              </div>
+              <ul class="os-rooms-list" data-rooms-list aria-label="The server's rooms"
+                data-i18n-aria-label-en="The server's rooms" data-i18n-aria-label-de="Räume des Servers"></ul>
+              <label class="label" for="rooms-password" data-i18n-target="rooms-password">Password</label>
+              <input class="input" id="rooms-password" type="password" minlength="8" autocomplete="new-password"
+                data-rooms-password placeholder="None: an open room" data-i18n-placeholder-en="None: an open room"
+                data-i18n-placeholder-de="Keines: ein offener Raum">
+              <div class="os-rooms-actions">
+                <button class="btn" type="button" data-variant="outline" data-rooms-back
+                  ><i data-lucide="arrow-left"></i> <span data-i18n-target="rooms-back">Back</span></button>
+                <button class="btn" type="submit" data-rooms-join
+                  ><i data-lucide="log-in"></i> <span data-i18n-target="rooms-join">Join or create</span></button>
+              </div>
+            </form>
+            <div class="os-rooms-in" data-rooms-in hidden>
+              <h3 class="os-rooms-heading" data-i18n-target="rooms-peers">Desktops in the room</h3>
+              <ul class="os-rooms-peers" data-rooms-peers></ul>
+              <button class="btn" type="button" data-variant="outline" data-rooms-leave
+                ><i data-lucide="log-out"></i> <span data-i18n-target="rooms-leave">Leave the room</span></button>
+            </div>
+            <p class="os-rooms-note" data-i18n-target="rooms-hint">Start the machines after joining: they lease addresses
+              of this desktop's share of the room's LAN.</p>
           </div>
-          <p class="os-rooms-note" data-i18n-target="rooms-hint">Start the machines after joining: they lease addresses
-            of this desktop's share of the room's LAN.</p>
-        </div>
-      </section>
+        </section>
+        <section class="card panel os-chat" id="chat-panel" aria-labelledby="chat-title" data-minimized
+          data-min="120">
+          <header class="panel-header">
+            <i data-lucide="message-square" class="panel-icon" aria-hidden="true"></i>
+            <h2 class="panel-title" id="chat-title" data-i18n-target="chat-title">Chat</h2>
+            <div class="panel-tools">
+              <label class="swap panel-minimize"><input type="checkbox" checked aria-label="Minimize the chat"
+                  data-i18n-aria-label-en="Minimize the chat" data-i18n-aria-label-de="Chat einklappen"
+                ><span class="swap-off"><i data-lucide="chevron-up"></i></span
+                ><span class="swap-on"><i data-lucide="chevron-down"></i></span></label>
+            </div>
+          </header>
+          <div class="panel-body os-chat-body" data-flush>
+            <div class="message-list os-chat-lines" role="log" data-chat-lines aria-label="The room's messages"
+              data-i18n-aria-label-en="The room's messages" data-i18n-aria-label-de="Nachrichten des Raums"></div>
+            <form class="os-chat-form" data-chat-form>
+              <input class="input" data-chat-text maxlength="300" autocomplete="off" disabled
+                aria-label="Message to the room" data-i18n-aria-label-en="Message to the room"
+                data-i18n-aria-label-de="Nachricht an den Raum" placeholder="Join a room to chat">
+              <button class="btn" type="submit" data-size="icon" data-chat-send disabled aria-label="Send"
+                data-i18n-aria-label-en="Send" data-i18n-aria-label-de="Senden"><i data-lucide="send"></i></button>
+            </form>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 
@@ -1522,6 +1582,13 @@
     <span data-msg="rooms-you" data-i18n-target="msg-rooms-you">You</span>
     <span data-msg="rooms-desktop" data-i18n-target="msg-rooms-desktop">Desktop {n}</span>
     <span data-msg="rooms-count" data-i18n-target="msg-rooms-count">{n} in it</span>
+    <span data-msg="rooms-copy" data-i18n-target="msg-rooms-copy">Copy {value}</span>
+    <span data-msg="rooms-copied" data-i18n-target="msg-rooms-copied">Copied {value}</span>
+    <span data-msg="rooms-no-machine" data-i18n-target="msg-rooms-no-machine">No machine on the LAN yet</span>
+    <span data-msg="rooms-no-address" data-i18n-target="msg-rooms-no-address">no address yet</span>
+    <span data-msg="rooms-stray" data-i18n-target="msg-rooms-stray">{ip} lies outside this desktop's share: the room does not reach it until it renews its address (Windows 98: winipcfg, Release All, Renew All; Windows 2000 and XP: ipconfig /renew)</span>
+    <span data-msg="chat-in" data-i18n-target="msg-chat-in">Message to the room</span>
+    <span data-msg="chat-out" data-i18n-target="msg-chat-out">Join a room to chat</span>
     <span data-msg="net-room" data-i18n-target="msg-net-room">In the LAN room {room}: {n} other desktops</span>
     <span data-msg="remove" data-i18n-target="msg-remove">Remove</span>
     <span data-msg="image-server" data-i18n-target="msg-image-server">Served…</span>
@@ -1792,6 +1859,20 @@
   <template data-i18n-for="net-card-d" data-i18n-locale="en">The card; no network between machines
             yet</template>
   <template data-i18n-for="net-card-d" data-i18n-locale="de">Die Karte; noch kein Netz zwischen Maschinen</template>
+  <template data-i18n-for="net-name-fixed" data-i18n-locale="en">Fixed computer name</template>
+  <template data-i18n-for="net-name-fixed" data-i18n-locale="de">Fester Computername</template>
+  <template data-i18n-for="net-name-fixed-d" data-i18n-locale="en">Off, the desktop gives the machine a free name of
+    Alpha, Bravo, Charlie, Delta, Echo, Foxtrot, Tango and Zulu on its network. Windows takes it through WEBVMCLP.EXE
+    of the guest tools CD and asks to restart</template>
+  <template data-i18n-for="net-name-fixed-d" data-i18n-locale="de">Aus gibt der Desktop der Maschine einen freien Namen
+    aus Alpha, Bravo, Charlie, Delta, Echo, Foxtrot, Tango und Zulu in ihrem Netz. Windows übernimmt ihn über
+    WEBVMCLP.EXE der Gast-Tools-CD und fragt nach einem Neustart</template>
+  <template data-i18n-for="net-name" data-i18n-locale="en">Computer name</template>
+  <template data-i18n-for="net-name" data-i18n-locale="de">Computername</template>
+  <template data-i18n-for="net-name-error" data-i18n-locale="en">1 to 15 letters, digits and dashes, starting with a
+    letter or a digit.</template>
+  <template data-i18n-for="net-name-error" data-i18n-locale="de">1 bis 15 Buchstaben, Ziffern und Bindestriche, am
+    Anfang ein Buchstabe oder eine Ziffer.</template>
   <template data-i18n-for="help-boot" data-i18n-locale="en">The BIOS starts the machine and boots its disks. With a kernel the machine boots it
             directly instead; the initial RAM disk and the command line go with it. Leave all three empty
             to boot from the disk.</template>
@@ -2334,8 +2415,18 @@
   <template data-i18n-for="msg-machine-elsewhere" data-i18n-locale="de">Diese Maschine läuft in einem anderen Fenster dieses Browsers</template>
   <template data-i18n-for="rooms-title" data-i18n-locale="en">LAN rooms</template>
   <template data-i18n-for="rooms-title" data-i18n-locale="de">LAN-Räume</template>
-  <template data-i18n-for="rooms-intro" data-i18n-locale="en">The machines share their LAN with desktops in other browsers and on other computers that join the same room with its password.</template>
-  <template data-i18n-for="rooms-intro" data-i18n-locale="de">Die Maschinen teilen ihr LAN mit Desktops in anderen Browsern und auf anderen Rechnern, die mit dem Passwort denselben Raum betreten.</template>
+  <template data-i18n-for="rooms-intro" data-i18n-locale="en">The machines share their LAN with the desktops in the same room, in other browsers and on other computers.</template>
+  <template data-i18n-for="rooms-intro" data-i18n-locale="de">Die Maschinen teilen ihr LAN mit den Desktops im selben Raum, in anderen Browsern und auf anderen Rechnern.</template>
+  <template data-i18n-for="rooms-quick-name" data-i18n-locale="en">Your name</template>
+  <template data-i18n-for="rooms-quick-name" data-i18n-locale="de">Dein Name</template>
+  <template data-i18n-for="rooms-quick" data-i18n-locale="en">Quick Connect (WebRTC)</template>
+  <template data-i18n-for="rooms-quick" data-i18n-locale="de">Schnellverbindung (WebRTC)</template>
+  <template data-i18n-for="rooms-custom" data-i18n-locale="en">Custom</template>
+  <template data-i18n-for="rooms-custom" data-i18n-locale="de">Benutzerdefiniert</template>
+  <template data-i18n-for="rooms-back" data-i18n-locale="en">Back</template>
+  <template data-i18n-for="rooms-back" data-i18n-locale="de">Zurück</template>
+  <template data-i18n-for="chat-title" data-i18n-locale="en">Chat</template>
+  <template data-i18n-for="chat-title" data-i18n-locale="de">Chat</template>
   <template data-i18n-for="rooms-transport" data-i18n-locale="en">Connection</template>
   <template data-i18n-for="rooms-transport" data-i18n-locale="de">Verbindung</template>
   <template data-i18n-for="rooms-webrtc" data-i18n-locale="en">WebRTC: from browser to browser</template>
@@ -2382,6 +2473,20 @@
   <template data-i18n-for="msg-rooms-desktop" data-i18n-locale="de">Desktop {n}</template>
   <template data-i18n-for="msg-rooms-count" data-i18n-locale="en">{n} in it</template>
   <template data-i18n-for="msg-rooms-count" data-i18n-locale="de">{n} darin</template>
+  <template data-i18n-for="msg-rooms-copy" data-i18n-locale="en">Copy {value}</template>
+  <template data-i18n-for="msg-rooms-copy" data-i18n-locale="de">{value} kopieren</template>
+  <template data-i18n-for="msg-rooms-copied" data-i18n-locale="en">Copied {value}</template>
+  <template data-i18n-for="msg-rooms-copied" data-i18n-locale="de">{value} kopiert</template>
+  <template data-i18n-for="msg-rooms-no-machine" data-i18n-locale="en">No machine on the LAN yet</template>
+  <template data-i18n-for="msg-rooms-no-machine" data-i18n-locale="de">Noch keine Maschine im LAN</template>
+  <template data-i18n-for="msg-rooms-no-address" data-i18n-locale="en">no address yet</template>
+  <template data-i18n-for="msg-rooms-no-address" data-i18n-locale="de">noch keine Adresse</template>
+  <template data-i18n-for="msg-rooms-stray" data-i18n-locale="en">{ip} lies outside this desktop's share: the room does not reach it until it renews its address (Windows 98: winipcfg, Release All, Renew All; Windows 2000 and XP: ipconfig /renew)</template>
+  <template data-i18n-for="msg-rooms-stray" data-i18n-locale="de">{ip} liegt außerhalb des Anteils dieses Desktops: Der Raum erreicht die Maschine erst, wenn sie ihre Adresse erneuert (Windows 98: winipcfg, Alle freigeben, Alle aktualisieren; Windows 2000 und XP: ipconfig /renew)</template>
+  <template data-i18n-for="msg-chat-in" data-i18n-locale="en">Message to the room</template>
+  <template data-i18n-for="msg-chat-in" data-i18n-locale="de">Nachricht an den Raum</template>
+  <template data-i18n-for="msg-chat-out" data-i18n-locale="en">Join a room to chat</template>
+  <template data-i18n-for="msg-chat-out" data-i18n-locale="de">Betritt einen Raum, um zu chatten</template>
   <template data-i18n-for="msg-net-room" data-i18n-locale="en">In the LAN room {room}: {n} other desktops</template>
   <template data-i18n-for="msg-net-room" data-i18n-locale="de">Im LAN-Raum {room}: {n} weitere Desktops</template>
   <template data-i18n-for="start-new" data-i18n-locale="en">New VM configuration…</template>
