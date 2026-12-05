@@ -195,6 +195,11 @@
             browser for the next start. Off, the machine starts with the changes kept so far and keeps no new
             ones</small></span><input class="switch" type="checkbox" role="switch"
             id="cp-keep-disk" data-cp-keep></label>
+          <label class="os-set-row" for="cp-disk-on-demand"><span><strong data-i18n-target="disk-on-demand">Read the kept
+            changes on demand</strong><small data-i18n-target="disk-on-demand-d">The guest reads the kept changes from
+            this browser's storage when it needs them, instead of the machine holding them all in memory: far less memory
+            for a disk with gigabytes of changes. Takes effect when the machine starts</small></span><input class="switch" type="checkbox" role="switch" id="cp-disk-on-demand"
+            data-cp-disk-on-demand></label>
           <div class="cp-actions"><button class="btn" data-variant="outline" data-size="sm" type="button"
             data-cp-discard><i data-lucide="undo-2"></i><span data-cp-discard-label>Discard the kept changes</span></button><button
             class="btn" data-variant="outline" data-size="sm" type="button" data-cp-fuse><i data-lucide="merge"></i><span
@@ -234,8 +239,9 @@
             id="cp-display-gpu" data-cp-gpu></label>
           <label class="os-set-row" for="cp-display-fps"><span><strong data-i18n-target="disp-fps">Optimization
             target</strong><small data-i18n-target="disp-fps-d">How far the Voodoo3 may draw ahead of this computer's
-            graphics chip. Stable min. FPS: one frame, so the frames stay even where the chip is the limit. Average FPS:
-            two frames, more frames on average but more uneven. Takes effect at once</small></span><select
+            graphics chip. Stable min. FPS: one frame, and at most one new frame per screen refresh, so the frames stay
+            even. Average FPS: two frames and no cap, more frames on average but more uneven, for benchmarks. Takes
+            effect at once</small></span><select
             class="select cp-select" id="cp-display-fps" data-cp-fps-target><option value="stable"
             data-i18n-target="disp-fps-stable">Max. stable min. FPS</option><option value="average"
             data-i18n-target="disp-fps-average">Max. average FPS</option></select></label>
@@ -1856,8 +1862,8 @@
   <template data-i18n-for="disp-gpu-d" data-i18n-locale="de">Das 3D der Voodoo3 und der VMware SVGA II auf dem Grafikchip dieses Computers (WebGPU). Aus zeichnet die Voodoo3 ihr 3D mit dem Prozessor und die SVGA II keines. Wirkt beim Start der Maschine</template>
   <template data-i18n-for="disp-fps" data-i18n-locale="en">Optimization target</template>
   <template data-i18n-for="disp-fps" data-i18n-locale="de">Optimierungsziel</template>
-  <template data-i18n-for="disp-fps-d" data-i18n-locale="en">How far the Voodoo3 may draw ahead of this computer's graphics chip. Stable min. FPS: one frame, so the frames stay even where the chip is the limit. Average FPS: two frames, more frames on average but more uneven. Takes effect at once</template>
-  <template data-i18n-for="disp-fps-d" data-i18n-locale="de">Wie weit die Voodoo3 dem Grafikchip dieses Computers vorauszeichnen darf. Stabile Min.-FPS: ein Bild, so bleiben die Bilder gleichmäßig, wo der Chip bremst. Durchschnittliche FPS: zwei Bilder, im Mittel mehr Bilder, aber ungleichmäßiger. Wirkt sofort</template>
+  <template data-i18n-for="disp-fps-d" data-i18n-locale="en">How far the Voodoo3 may draw ahead of this computer's graphics chip. Stable min. FPS: one frame, and at most one new frame per screen refresh, so the frames stay even. Average FPS: two frames and no cap, more frames on average but more uneven, for benchmarks. Takes effect at once</template>
+  <template data-i18n-for="disp-fps-d" data-i18n-locale="de">Wie weit die Voodoo3 dem Grafikchip dieses Computers vorauszeichnen darf. Stabile Min.-FPS: ein Bild, und höchstens ein neues Bild pro Bildschirmaktualisierung, so bleiben die Bilder gleichmäßig. Durchschnittliche FPS: zwei Bilder und keine Grenze, im Mittel mehr Bilder, aber ungleichmäßiger, für Benchmarks. Wirkt sofort</template>
   <template data-i18n-for="disp-fps-stable" data-i18n-locale="en">Max. stable min. FPS</template>
   <template data-i18n-for="disp-fps-stable" data-i18n-locale="de">Max. stabile Min.-FPS</template>
   <template data-i18n-for="disp-fps-average" data-i18n-locale="en">Max. average FPS</template>
@@ -2074,6 +2080,10 @@
   <template data-i18n-for="disk-keep" data-i18n-locale="de">Änderungen der Festplatte behalten</template>
   <template data-i18n-for="disk-keep-d" data-i18n-locale="en">What the guest writes to its first disk stays in this browser for the next start. Off, the machine starts with the changes kept so far and keeps no new ones</template>
   <template data-i18n-for="disk-keep-d" data-i18n-locale="de">Was der Gast auf seine erste Festplatte schreibt, bleibt in diesem Browser für den nächsten Start. Aus, startet die Maschine mit den bisher behaltenen Änderungen und behält keine neuen</template>
+  <template data-i18n-for="disk-on-demand" data-i18n-locale="en">Read the kept changes on demand</template>
+  <template data-i18n-for="disk-on-demand" data-i18n-locale="de">Behaltene Änderungen bei Bedarf lesen</template>
+  <template data-i18n-for="disk-on-demand-d" data-i18n-locale="en">The guest reads the kept changes from this browser's storage when it needs them, instead of the machine holding them all in memory: far less memory for a disk with gigabytes of changes. Takes effect when the machine starts</template>
+  <template data-i18n-for="disk-on-demand-d" data-i18n-locale="de">Der Gast liest die behaltenen Änderungen aus dem Speicher dieses Browsers, wenn er sie braucht, statt dass die Maschine sie alle im Arbeitsspeicher hält: viel weniger Arbeitsspeicher bei einer Festplatte mit Gigabytes an Änderungen. Wirkt beim Start der Maschine</template>
   <template data-i18n-for="msg-disk-discard-label" data-i18n-locale="en">Discard the kept changes</template>
   <template data-i18n-for="msg-disk-discard-label" data-i18n-locale="de">Behaltene Änderungen verwerfen</template>
   <template data-i18n-for="msg-disk-discard-sure" data-i18n-locale="en">Click again to discard them for good</template>
