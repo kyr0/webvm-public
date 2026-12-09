@@ -1,4 +1,4 @@
-The pages of WebVM (desktop.js, desktop.css, vm.js, svga3d-gpu.js, svga3d-renderer.js, voodoo3-renderer.js,
+The pages of WebVM (desktop.js, desktop.css, vm.js, svga3d-gpu.js, svga3d-renderer.js, voodoo3-renderer.js, gl-renderer.js, d3d-renderer.js,
 snapshot-worker.js and the brotli-*.wasm it loads) bundle these packages. Each keeps its licence, and a package's notices of the code
 built into it follow it.
 
@@ -538,7 +538,115 @@ decay and the same unit energy instead, and saturates without the WaveShaperNode
 low-passed at 6 kHz before.
 VERIFIED: emulator/tests/web/pc-speaker.test.ts.
 
-== emulator/web/svga3d-gpu/gb-objects.ts, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d3d9_executor.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d3d9_executor/draw.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d3d9_shader_pipeline.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_diagnostics.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_draw_recorder.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_ffp.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_formats.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_frame_replayer.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_pipeline_state.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_present.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_protocol.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_resources.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_state.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_surface_ops.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_uploads.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_wire.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/ddraw_ops.js, emulator/web/svga3d-gpu/v64/browser/glbridge/svga_renderer.js, emulator/web/svga3d-gpu/v64/browser/glbridge/webgpu_host.js, emulator/web/svga3d-gpu/v64/graphics_adapters/renderer_protocol.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/d9wg_constants.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga3d.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga3d_d9wg.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga3d_dx.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga3d_tables.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_constants.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_dx_formats.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_formats.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_gb.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_gmr.js: code copied from another project ==
+== emulator/web/postfx/cas.ts: code copied from another project ==
+
+Copyright (c) 2020 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+VERIFIED: tools/testing/postfx_check.mjs (a constant picture unchanged, the dither's amplitude after the dither filter
+kept, the sharpening of an unfiltered dither recorded).
+
+== emulator/web/postfx/fsr1.ts: code copied from another project ==
+
+Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files(the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and / or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions :
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+VERIFIED: tools/testing/postfx_check.mjs (a constant picture stays exact, an edge stays monotone without ringing).
+
+== emulator/web/postfx/fxaa.ts: code copied from another project ==
+
+Copyright (c) 2014, NVIDIA CORPORATION. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+ * Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+ * Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+ * Neither the name of NVIDIA CORPORATION nor the names of its
+   contributors may be used to endorse or promote products derived
+   from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS ``AS IS'' AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+VERIFIED: tools/testing/postfx_check.mjs (a dithered flat field and gradient after the dither filter unchanged, a hard
+edge blended near the edge alone, nothing outside the rectangles).
+
+== emulator/web/postfx/smaa.ts: code copied from another project ==
+
+Copyright (C) 2013 Jorge Jimenez (jorge@iryoku.com)
+Copyright (C) 2013 Jose I. Echevarria (joseignacioechevarria@gmail.com)
+Copyright (C) 2013 Belen Masia (bmasia@unizar.es)
+Copyright (C) 2013 Fernando Navarro (fernandn@microsoft.com)
+Copyright (C) 2013 Diego Gutierrez (diegog@unizar.es)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to
+do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software. As clarification, there
+is no requirement that the copyright notice and permission be included in
+binary distributions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+VERIFIED: tools/testing/postfx_check.mjs (the textures' sizes and bytes against the headers; a dithered flat field
+after the dither filter unchanged, a hard edge blended, nothing outside the rectangles).
+
+== emulator/web/svga3d-gpu/gb-objects.ts, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d3d9_executor.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d3d9_executor/draw.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d3d9_shader_pipeline.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_diagnostics.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_draw_recorder.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_ffp.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_formats.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_frame_replayer.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_pipeline_state.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_present.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_protocol.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_resources.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_state.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_surface_ops.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_uploads.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/d9wg_wire.js, emulator/web/svga3d-gpu/v64/browser/glbridge/d3d9-webgpu/ddraw_ops.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_arb_program.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_bind_layouts.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_cache_keys.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_caps.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_client_arrays.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_constants.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_executor.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_executor/render.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_executor/state.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_fixed_function.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_framebuffer_state.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_glslang.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_gpu_snapshot.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_image_formats.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_list_arrays.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_math.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_pixel_maps.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_polygon_clip.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_program_geometry.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_protocol.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_renderer_snapshot.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_select_geometry.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shader_translator.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shader_translator/generator.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_arb.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_arrays.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_buffers.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_evaluators.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_fixed.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_glsl.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_images.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_lists.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_misc.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_names.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_objects.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_pixelmaps.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_queries.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_raster.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_rasterpos.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_render.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_select.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_state.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_stencil_ext.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_stipple.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_shadow_textures.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_single_sample.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_snapshot_codec.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_state_layout.js, emulator/web/svga3d-gpu/v64/browser/glbridge/gl-webgpu/gl_texture_parameters.js, emulator/web/svga3d-gpu/v64/browser/glbridge/svga_renderer.js, emulator/web/svga3d-gpu/v64/browser/glbridge/webgpu_host.js, emulator/web/svga3d-gpu/v64/graphics_adapters/renderer_protocol.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/d9wg_constants.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga3d.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga3d_d9wg.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga3d_dx.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga3d_tables.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_constants.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_dx_formats.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_formats.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_gb.js, emulator/web/svga3d-gpu/v64/graphics_adapters/vmware_svga/svga_gmr.js: code copied from another project ==
 
 Copyright (c) 2012, The v86 contributors
 All rights reserved.

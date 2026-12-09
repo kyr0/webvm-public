@@ -228,6 +228,57 @@
             ><option value="640x480">640 × 480</option><option value="720x400">720 × 400</option><option
             value="800x600">800 × 600</option><option value="1024x768">1024 × 768</option><option
             value="1280x1024">1280 × 1024</option><option value="1600x1200">1600 × 1200</option></select></label>
+          <!-- The machine's picture settings (store.ts, Machine.picture; emulator/web/picture.ts; the human's request of
+               2026-12-08): host settings of #screen alone, which reach a running machine at once (vm-window.ts, PICTURE). -->
+          <h4 class="cp-section" data-i18n-target="disp-picture">Post FX</h4>
+          <p class="cp-note" data-cp-postfx-off hidden data-i18n-target="disp-postfx-off">This browser offers no WebGPU:
+            Pixelated, Smooth and the colours only.</p>
+          <label class="os-set-row" for="cp-display-upscale"><span><strong data-i18n-target="disp-upscale">Upscaling</strong><small
+            data-i18n-target="disp-upscale-d">How the picture fills the window. Pixelated: whole pixels, sharp. Smooth:
+            bilinear. Sharp bicubic and AMD FSR 1 smooth the picture's edges as they enlarge it. Takes effect at
+            once</small></span><select class="select cp-select" id="cp-display-upscale" data-cp-picture="upscale"><option
+            value="pixelated" data-i18n-target="disp-up-pixelated">Pixelated</option><option value="smooth"
+            data-i18n-target="disp-up-smooth">Smooth (bilinear)</option><option value="bicubic" data-gpu
+            data-i18n-target="disp-up-bicubic">Sharp bicubic (Catmull-Rom)</option><option value="fsr1" data-gpu
+            data-i18n-target="disp-up-fsr1">AMD FSR 1</option></select></label>
+          <label class="os-set-row" for="cp-display-aa"><span><strong data-i18n-target="disp-aa">Anti-aliasing</strong><small
+            data-i18n-target="disp-aa-d">Smooths the jagged edges of 3D pictures on this computer's graphics chip, after the
+            virtual machine drew them. Takes effect at once</small></span><select class="select cp-select" id="cp-display-aa"
+            data-cp-picture="aa" data-gpu><option value="off" data-i18n-target="disp-aa-off">Off</option><option
+            value="fxaa">FXAA</option><option value="smaa">SMAA</option></select></label>
+          <label class="os-set-row" for="cp-display-sharpen"><span><strong data-i18n-target="disp-sharpen">Sharpening</strong><small
+            data-i18n-target="disp-sharpen-d">AMD CAS: sharper details in 3D pictures; with AMD FSR 1 its RCAS. 0 is off.
+            Takes effect at once</small></span><span class="cp-inline"><input class="slider" id="cp-display-sharpen"
+            type="range" min="0" max="100" step="5" value="0" data-cp-picture="sharpen" data-gpu aria-label="Sharpening"
+            data-i18n-aria-label-en="Sharpening" data-i18n-aria-label-de="Schärfe"><span class="cp-value"
+            data-cp-picture-value="sharpen">0 %</span></span></label>
+          <label class="os-set-row" for="cp-grade-brightness"><span><strong data-i18n-target="disp-brightness">Brightness</strong><small
+            data-i18n-target="disp-grade-d">Like a monitor's setting, for the whole screen. Takes effect at
+            once</small></span><span class="cp-inline"><input class="slider" id="cp-grade-brightness" type="range" min="-25"
+            max="25" step="1" value="0" data-cp-grade="brightness" aria-label="Brightness" data-i18n-aria-label-en="Brightness"
+            data-i18n-aria-label-de="Helligkeit"><span class="cp-value" data-cp-grade-value="brightness">0</span></span></label>
+          <label class="os-set-row" for="cp-grade-contrast"><span><strong data-i18n-target="disp-contrast">Contrast</strong></span><span
+            class="cp-inline"><input class="slider" id="cp-grade-contrast" type="range" min="50" max="150" step="1"
+            value="100" data-cp-grade="contrast" aria-label="Contrast" data-i18n-aria-label-en="Contrast"
+            data-i18n-aria-label-de="Kontrast"><span class="cp-value" data-cp-grade-value="contrast">100 %</span></span></label>
+          <label class="os-set-row" for="cp-grade-gamma"><span><strong data-i18n-target="disp-gamma">Gamma</strong></span><span
+            class="cp-inline"><input class="slider" id="cp-grade-gamma" type="range" min="50" max="250" step="5" value="100"
+            data-cp-grade="gamma" aria-label="Gamma" data-i18n-aria-label-en="Gamma" data-i18n-aria-label-de="Gamma"><span
+            class="cp-value" data-cp-grade-value="gamma">1.00</span></span></label>
+          <label class="os-set-row" for="cp-grade-saturation"><span><strong data-i18n-target="disp-saturation">Saturation</strong></span><span
+            class="cp-inline"><input class="slider" id="cp-grade-saturation" type="range" min="0" max="200" step="5"
+            value="100" data-cp-grade="saturation" aria-label="Saturation" data-i18n-aria-label-en="Saturation"
+            data-i18n-aria-label-de="Sättigung"><span class="cp-value" data-cp-grade-value="saturation">100 %</span></span></label>
+          <label class="os-set-row" for="cp-grade-temperature"><span><strong data-i18n-target="disp-temperature">Colour
+            temperature</strong></span><span class="cp-inline"><input class="slider" id="cp-grade-temperature" type="range"
+            min="-100" max="100" step="5" value="0" data-cp-grade="temperature" aria-label="Colour temperature"
+            data-i18n-aria-label-en="Colour temperature" data-i18n-aria-label-de="Farbtemperatur"><span class="cp-value"
+            data-cp-grade-value="temperature">0</span></span></label>
+          <div class="os-set-row"><span></span><button class="btn" data-variant="outline" data-size="sm" type="button"
+            data-cp-picture-reset data-i18n-target="disp-picture-reset">Reset Post FX</button></div>
+          <!-- Settings most machines keep as they are (the human's request of 2026-12-09): V-Sync, the GPU, the
+               optimization target and where the post effects apply, including the Voodoo3's dither filter. -->
+          <h4 class="cp-section" data-i18n-target="disp-advanced">Advanced</h4>
           <label class="os-set-row" for="cp-display-vsync"><span><strong data-i18n-target="disp-vsync">V-Sync</strong><small
             data-i18n-target="disp-vsync-d">Imitates NVIDIA FastSync/FreeSync in effect. May speed up old DOS games that
             pace their frame rate on V-Sync.</small></span><input class="switch"
@@ -245,6 +296,19 @@
             class="select cp-select" id="cp-display-fps" data-cp-fps-target><option value="stable"
             data-i18n-target="disp-fps-stable">Max. stable min. FPS</option><option value="average"
             data-i18n-target="disp-fps-average">Max. average FPS</option></select></label>
+          <label class="os-set-row" for="cp-display-scope"><span><strong data-i18n-target="disp-scope">Apply effects
+            to</strong><small data-i18n-target="disp-scope-d">Anti-aliasing, sharpening and the dither filter: the 3D
+            pictures alone keep the desktop's text crisp. Takes effect at once</small></span><select class="select cp-select"
+            id="cp-display-scope" data-cp-picture="scope" data-gpu><option value="3d" data-i18n-target="disp-scope-3d">3D
+            pictures only</option><option value="screen" data-i18n-target="disp-scope-screen">Whole screen</option></select></label>
+          <label class="os-set-row" for="cp-display-v3dither"><span><strong data-i18n-target="disp-v3dither">Voodoo3 dither
+            filter</strong><small data-i18n-target="disp-v3dither-d">Turns the Voodoo3's 16-bit dither pattern back into the
+            colours it stands for, as the card's own video filter did, so anti-aliasing and sharpening do not take it for
+            detail. Automatic: whenever one of them runs. Takes effect at once</small></span><select class="select cp-select"
+            id="cp-display-v3dither" data-cp-picture="v3dither" data-gpu><option value="auto"
+            data-i18n-target="disp-v3d-auto">Automatic</option><option value="off" data-i18n-target="disp-v3d-off">Off</option><option
+            value="3x3" data-i18n-target="disp-v3d-3x3">3 × 3 (2 × 2 dither)</option><option value="5x5"
+            data-i18n-target="disp-v3d-5x5">5 × 5 (4 × 4 dither)</option></select></label>
           <p class="field-error" data-error-for="display0" hidden></p>
         </div>
 
@@ -365,9 +429,8 @@
             16</strong><small data-i18n-target="snd-card-d">Digital sound, OPL3 FM synthesis and
             MIDI (MPU-401)</small></span><input class="switch" type="checkbox" role="switch" id="cp-sound"
             data-field="sound0"></label>
-          <label class="os-set-row" for="cp-sound-pnp"><span><strong data-i18n-target="snd-pnp">Plug and
-            Play</strong><small data-i18n-target="snd-pnp-d">Windows 2000 finds the card only so; Windows 98's image
-            has it without</small></span><input class="switch" type="checkbox" role="switch" id="cp-sound-pnp"
+          <label class="os-set-row" for="cp-sound-pnp"><span><strong data-i18n-target="snd-pnp">Plug &amp; Play</strong><small data-i18n-target="snd-pnp-d">Windows 2000 and XP
+            find the sound card only this way; Windows 98's image has it without</small></span><input class="switch" type="checkbox" role="switch" id="cp-sound-pnp"
             data-field="sound0.pnp"></label>
         </div>
 
@@ -1733,13 +1796,12 @@
   <template data-i18n-for="snd-card-d" data-i18n-locale="en">Digital sound, OPL3 FM synthesis and
             MIDI (MPU-401)</template>
   <template data-i18n-for="snd-card-d" data-i18n-locale="de">Digitaler Klang, OPL3-FM-Synthese und MIDI (MPU-401)</template>
-  <template data-i18n-for="snd-pnp" data-i18n-locale="en">Plug and
-            Play</template>
-  <template data-i18n-for="snd-pnp" data-i18n-locale="de">Plug and Play</template>
-  <template data-i18n-for="snd-pnp-d" data-i18n-locale="en">Windows 2000 finds the card only so; Windows 98's image
-            has it without</template>
-  <template data-i18n-for="snd-pnp-d" data-i18n-locale="de">Nur so findet Windows 2000 die Karte; das Abbild von
-    Windows 98 hat sie ohne</template>
+  <template data-i18n-for="snd-pnp" data-i18n-locale="en">Plug &amp; Play</template>
+  <template data-i18n-for="snd-pnp" data-i18n-locale="de">Plug &amp; Play</template>
+  <template data-i18n-for="snd-pnp-d" data-i18n-locale="en">Windows 2000 and XP find the sound card only this way;
+            Windows 98's image has it without</template>
+  <template data-i18n-for="snd-pnp-d" data-i18n-locale="de">Nur so finden Windows 2000 und XP die Soundkarte; das
+    Abbild von Windows 98 hat sie ohne</template>
   <template data-i18n-for="sec-display" data-i18n-locale="en">Display</template>
   <template data-i18n-for="sec-display" data-i18n-locale="de">Anzeige</template>
   <template data-i18n-for="sec-display-d" data-i18n-locale="en">Graphics
@@ -1868,6 +1930,68 @@
   <template data-i18n-for="disp-fps-stable" data-i18n-locale="de">Max. stabile Min.-FPS</template>
   <template data-i18n-for="disp-fps-average" data-i18n-locale="en">Max. average FPS</template>
   <template data-i18n-for="disp-fps-average" data-i18n-locale="de">Max. durchschnittliche FPS</template>
+  <template data-i18n-for="disp-picture" data-i18n-locale="en">Post FX</template>
+  <template data-i18n-for="disp-picture" data-i18n-locale="de">Post FX</template>
+  <template data-i18n-for="disp-advanced" data-i18n-locale="en">Advanced</template>
+  <template data-i18n-for="disp-advanced" data-i18n-locale="de">Erweitert</template>
+  <template data-i18n-for="disp-postfx-off" data-i18n-locale="en">This browser offers no WebGPU: Pixelated, Smooth and the colours only.</template>
+  <template data-i18n-for="disp-postfx-off" data-i18n-locale="de">Dieser Browser bietet kein WebGPU: nur Pixelgenau, Weich und die Farben.</template>
+  <template data-i18n-for="disp-upscale" data-i18n-locale="en">Upscaling</template>
+  <template data-i18n-for="disp-upscale" data-i18n-locale="de">Skalierung</template>
+  <template data-i18n-for="disp-upscale-d" data-i18n-locale="en">How the picture fills the window. Pixelated: whole pixels, sharp. Smooth: bilinear. Sharp bicubic and AMD FSR 1 smooth the picture's edges as they enlarge it. Takes effect at once</template>
+  <template data-i18n-for="disp-upscale-d" data-i18n-locale="de">Wie das Bild das Fenster füllt. Pixelgenau: ganze Pixel, scharf. Weich: bilinear. Scharf bikubisch und AMD FSR 1 glätten die Kanten des Bildes beim Vergrößern. Wirkt sofort</template>
+  <template data-i18n-for="disp-up-pixelated" data-i18n-locale="en">Pixelated</template>
+  <template data-i18n-for="disp-up-pixelated" data-i18n-locale="de">Pixelgenau</template>
+  <template data-i18n-for="disp-up-smooth" data-i18n-locale="en">Smooth (bilinear)</template>
+  <template data-i18n-for="disp-up-smooth" data-i18n-locale="de">Weich (bilinear)</template>
+  <template data-i18n-for="disp-up-bicubic" data-i18n-locale="en">Sharp bicubic (Catmull-Rom)</template>
+  <template data-i18n-for="disp-up-bicubic" data-i18n-locale="de">Scharf bikubisch (Catmull-Rom)</template>
+  <template data-i18n-for="disp-up-fsr1" data-i18n-locale="en">AMD FSR 1</template>
+  <template data-i18n-for="disp-up-fsr1" data-i18n-locale="de">AMD FSR 1</template>
+  <template data-i18n-for="disp-aa" data-i18n-locale="en">Anti-aliasing</template>
+  <template data-i18n-for="disp-aa" data-i18n-locale="de">Kantenglättung</template>
+  <template data-i18n-for="disp-aa-d" data-i18n-locale="en">Smooths the jagged edges of 3D pictures on this computer's graphics chip, after the virtual machine drew them. Takes effect at once</template>
+  <template data-i18n-for="disp-aa-d" data-i18n-locale="de">Glättet die gezackten Kanten von 3D-Bildern auf dem Grafikchip dieses Computers, nachdem die virtuelle Maschine sie gezeichnet hat. Wirkt sofort</template>
+  <template data-i18n-for="disp-aa-off" data-i18n-locale="en">Off</template>
+  <template data-i18n-for="disp-aa-off" data-i18n-locale="de">Aus</template>
+  <template data-i18n-for="disp-sharpen" data-i18n-locale="en">Sharpening</template>
+  <template data-i18n-for="disp-sharpen" data-i18n-locale="de">Schärfe</template>
+  <template data-i18n-for="disp-sharpen-d" data-i18n-locale="en">AMD CAS: sharper details in 3D pictures; with AMD FSR 1 its RCAS. 0 is off. Takes effect at once</template>
+  <template data-i18n-for="disp-sharpen-d" data-i18n-locale="de">AMD CAS: schärfere Details in 3D-Bildern; mit AMD FSR 1 dessen RCAS. 0 ist aus. Wirkt sofort</template>
+  <template data-i18n-for="disp-v3dither" data-i18n-locale="en">Voodoo3 dither filter</template>
+  <template data-i18n-for="disp-v3dither" data-i18n-locale="de">Voodoo3-Dither-Filter</template>
+  <template data-i18n-for="disp-v3dither-d" data-i18n-locale="en">Turns the Voodoo3's 16-bit dither pattern back into the colours it stands for, as the card's own video filter did, so anti-aliasing and sharpening do not take it for detail. Automatic: whenever one of them runs. Takes effect at once</template>
+  <template data-i18n-for="disp-v3dither-d" data-i18n-locale="de">Wandelt das 16-Bit-Dither-Muster der Voodoo3 in die Farben zurück, für die es steht, wie es der Videofilter der Karte tat, damit Kantenglättung und Schärfe es nicht für Details halten. Automatisch: sobald eines davon läuft. Wirkt sofort</template>
+  <template data-i18n-for="disp-v3d-auto" data-i18n-locale="en">Automatic</template>
+  <template data-i18n-for="disp-v3d-auto" data-i18n-locale="de">Automatisch</template>
+  <template data-i18n-for="disp-v3d-off" data-i18n-locale="en">Off</template>
+  <template data-i18n-for="disp-v3d-off" data-i18n-locale="de">Aus</template>
+  <template data-i18n-for="disp-v3d-3x3" data-i18n-locale="en">3 × 3 (2 × 2 dither)</template>
+  <template data-i18n-for="disp-v3d-3x3" data-i18n-locale="de">3 × 3 (2 × 2-Dither)</template>
+  <template data-i18n-for="disp-v3d-5x5" data-i18n-locale="en">5 × 5 (4 × 4 dither)</template>
+  <template data-i18n-for="disp-v3d-5x5" data-i18n-locale="de">5 × 5 (4 × 4-Dither)</template>
+  <template data-i18n-for="disp-scope" data-i18n-locale="en">Apply effects to</template>
+  <template data-i18n-for="disp-scope" data-i18n-locale="de">Effekte anwenden auf</template>
+  <template data-i18n-for="disp-scope-d" data-i18n-locale="en">Anti-aliasing, sharpening and the dither filter: the 3D pictures alone keep the desktop's text crisp. Takes effect at once</template>
+  <template data-i18n-for="disp-scope-d" data-i18n-locale="de">Kantenglättung, Schärfe und Dither-Filter: nur auf 3D-Bilder angewandt, bleibt der Text des Desktops scharf. Wirkt sofort</template>
+  <template data-i18n-for="disp-scope-3d" data-i18n-locale="en">3D pictures only</template>
+  <template data-i18n-for="disp-scope-3d" data-i18n-locale="de">Nur 3D-Bilder</template>
+  <template data-i18n-for="disp-scope-screen" data-i18n-locale="en">Whole screen</template>
+  <template data-i18n-for="disp-scope-screen" data-i18n-locale="de">Ganzer Bildschirm</template>
+  <template data-i18n-for="disp-brightness" data-i18n-locale="en">Brightness</template>
+  <template data-i18n-for="disp-brightness" data-i18n-locale="de">Helligkeit</template>
+  <template data-i18n-for="disp-grade-d" data-i18n-locale="en">Like a monitor's setting, for the whole screen. Takes effect at once</template>
+  <template data-i18n-for="disp-grade-d" data-i18n-locale="de">Wie eine Einstellung des Monitors, für den ganzen Bildschirm. Wirkt sofort</template>
+  <template data-i18n-for="disp-contrast" data-i18n-locale="en">Contrast</template>
+  <template data-i18n-for="disp-contrast" data-i18n-locale="de">Kontrast</template>
+  <template data-i18n-for="disp-gamma" data-i18n-locale="en">Gamma</template>
+  <template data-i18n-for="disp-gamma" data-i18n-locale="de">Gamma</template>
+  <template data-i18n-for="disp-saturation" data-i18n-locale="en">Saturation</template>
+  <template data-i18n-for="disp-saturation" data-i18n-locale="de">Sättigung</template>
+  <template data-i18n-for="disp-temperature" data-i18n-locale="en">Colour temperature</template>
+  <template data-i18n-for="disp-temperature" data-i18n-locale="de">Farbtemperatur</template>
+  <template data-i18n-for="disp-picture-reset" data-i18n-locale="en">Reset Post FX</template>
+  <template data-i18n-for="disp-picture-reset" data-i18n-locale="de">Post FX zurücksetzen</template>
   <template data-i18n-for="help-network" data-i18n-locale="en">Windows and DOS get a Realtek
             RTL8029, a PCI NE2000 that Windows installs by itself; Linux gets virtio-net. The card's frames reach
             the machine's page; a network between the desktop's machines comes next.</template>
