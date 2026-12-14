@@ -1,5 +1,5 @@
 {
-  "lanRooms": false,
+  "lanRooms": true,
   "relayServer": false,
   "presetMachines": false,
   "internetByDefault": true,
