@@ -134,12 +134,35 @@
 
         <!-- The sections. A field's data-field names its configuration key (vm-protocol.ts). -->
         <div class="cp-page" data-cp-page="processor" hidden>
-          <p class="cp-help" data-cp-helptext hidden data-i18n-target="help-processor">The emulator runs one x86
-            processor. In the first three minutes after the power-on, while the guest waits on its timers and nothing
-            plays or moves, the machine can skip the wait.</p>
-          <div class="os-set-row"><span><strong data-i18n-target="proc-count">Processors</strong><small
-            data-i18n-target="proc-count-d">One processor, run by the emulator in WebAssembly</small></span><span
-            class="cp-value" data-cp-processors>1</span></div>
+          <p class="cp-help" data-cp-helptext hidden data-i18n-target="help-processor">The emulator runs one or two
+            x86 processors. A guest uses the second one only when it is set up for it: Windows XP with its
+            multiprocessor kernel, which SMP.BAT in DRIVERS\SMP of the guest tools CD installs; Windows 95 and 98 use
+            one. A snapshot keeps one processor. In the first three minutes after the power-on, while the guest waits
+            on its timers and nothing plays or moves, the machine can skip the wait.</p>
+          <!-- The machine's processors (vm-protocol.ts, cpus and cpu_threads; src/machine/board/smp.c; the human's
+               request of 2026-12-12): the guest's hardware, so they take effect at the machine's start. -->
+          <!-- The system that runs in the machine (vm-protocol.ts, guest_os; src/machine/board/guest_os.c; the human's
+               design of 2026-12-13): the machine does a few things differently for a system that needs it. -->
+          <label class="os-set-row" for="cp-guest-os"><span><strong data-i18n-target="guest-os">Guest system</strong><small
+            data-i18n-target="guest-os-d">The system that runs in this machine. A few systems need the hardware of
+            their time: Windows 95 measures the processor with a delay loop and stops at its logo when that loop
+            runs too fast, so it gets a slower one. Other changes nothing. Takes effect when the machine
+            starts</small></span><select class="select cp-select" id="cp-guest-os" data-field="guest_os"><option
+            value="win95">Windows 95</option><option value="win98">Windows 98</option><option
+            value="winme">Windows ME</option><option value="win2k">Windows 2000</option><option
+            value="winxp">Windows XP</option><option value="dos">DOS</option><option
+            value="linux">Linux</option><option value="other" data-i18n-target="guest-os-other">Other</option></select></label>
+          <label class="os-set-row" for="cp-cpus"><span><strong data-i18n-target="proc-count">Processors</strong><small
+            data-i18n-target="proc-count-d">Two need a guest set up for them: Windows XP with its multiprocessor
+            kernel (guest tools CD, DRIVERS\SMP). Windows 95, 98 and ME and DOS use one, so a machine with one of
+            them as its guest system has one. Takes effect when the machine starts</small></span><select
+            class="select cp-select" id="cp-cpus" data-field="cpus"><option value="1">1</option><option
+            value="2">2</option></select></label>
+          <label class="os-set-row" for="cp-cpu-threads" data-cp-cpu-threads-row hidden><span><strong
+            data-i18n-target="proc-parallel">Processors in parallel</strong><small
+            data-i18n-target="proc-parallel-d">Each processor runs on a thread of this computer of its own. Off, they
+            take turns on one thread: slower, for comparisons. Takes effect when the machine starts</small></span><input
+            class="switch" type="checkbox" role="switch" id="cp-cpu-threads" data-field="cpu_threads"></label>
           <!-- The threads and the JIT of this machine's page (store.ts, Machine.threads and Machine.jit; the human's
                request of 2026-12-02): host settings, not the guest's hardware, so another machine keeps its own. -->
           <label class="os-set-row" for="cp-threads" data-cp-threads-row><span><strong
@@ -1685,6 +1708,7 @@
     <span data-msg="snapshot-saving" data-i18n-target="msg-snapshot-saving">Saving the snapshot</span>
     <span data-msg="snapshot-opening" data-i18n-target="msg-snapshot-opening">Opening the snapshot</span>
     <span data-msg="snapshot-saved" data-i18n-target="msg-snapshot-saved">Snapshot saved</span>
+    <span data-msg="snapshot-two-processors" data-i18n-target="msg-snapshot-two-processors">A snapshot keeps one processor. Set the machine to one processor to save it</span>
     <span data-msg="trace-start" data-i18n-target="msg-trace-start">Record a trace for the developers: the machine's CPU, GPU and memory, with a few small screenshots of its screen. Click again to stop and save it (at most 2 minutes)</span>
     <span data-msg="trace-stop" data-i18n-target="msg-trace-stop">Stop the trace and save it (it stops by itself after 2 minutes)</span>
     <span data-msg="trace-saved" data-i18n-target="msg-trace-saved">Trace saved for the developers</span>
@@ -1820,23 +1844,36 @@
   <template data-i18n-for="sec-boot-d" data-i18n-locale="en">Kernel,
                 initial RAM disk, command line</template>
   <template data-i18n-for="sec-boot-d" data-i18n-locale="de">Kernel, Initial-RAM-Disk, Befehlszeile</template>
-  <template data-i18n-for="help-processor" data-i18n-locale="en">The emulator runs one x86
-            processor. In the first three minutes after the power-on, while the guest waits on its timers and nothing
-            plays or moves, the machine can skip the wait.</template>
-  <template data-i18n-for="help-processor" data-i18n-locale="de">Der Emulator führt einen x86-Prozessor aus. In den
-    ersten drei Minuten nach dem Einschalten kann die Maschine Wartezeiten überspringen, solange der Gast auf seine
-    Zeitgeber wartet und nichts spielt oder sich bewegt.</template>
+  <template data-i18n-for="help-processor" data-i18n-locale="en">The emulator runs one or two
+            x86 processors. A guest uses the second one only when it is set up for it: Windows XP with its
+            multiprocessor kernel, which SMP.BAT in DRIVERS\SMP of the guest tools CD installs; Windows 95 and 98 use
+            one. A snapshot keeps one processor. In the first three minutes after the power-on, while the guest waits
+            on its timers and nothing plays or moves, the machine can skip the wait.</template>
+  <template data-i18n-for="help-processor" data-i18n-locale="de">Der Emulator führt einen oder zwei x86-Prozessoren
+    aus. Ein Gast nutzt den zweiten nur, wenn er dafür eingerichtet ist: Windows XP mit seinem Mehrprozessor-Kernel,
+    den SMP.BAT in DRIVERS\SMP der Gast-Tools-CD installiert; Windows 95 und 98 nutzen einen. Ein Snapshot behält
+    einen Prozessor. In den ersten drei Minuten nach dem Einschalten kann die Maschine Wartezeiten überspringen,
+    solange der Gast auf seine Zeitgeber wartet und nichts spielt oder sich bewegt.</template>
   <template data-i18n-for="proc-skip" data-i18n-locale="en">Skip idle waits</template>
   <template data-i18n-for="proc-skip" data-i18n-locale="de">Wartezeiten überspringen</template>
   <template data-i18n-for="proc-skip-d" data-i18n-locale="en">Windows starts and shuts down faster. The guest's clock
     may then run up to two minutes ahead</template>
   <template data-i18n-for="proc-skip-d" data-i18n-locale="de">Windows startet und fährt schneller herunter. Die Uhr des
     Gastes kann dann bis zu zwei Minuten vorgehen</template>
+  <template data-i18n-for="guest-os" data-i18n-locale="en">Guest system</template>
+  <template data-i18n-for="guest-os" data-i18n-locale="de">Gastsystem</template>
+  <template data-i18n-for="guest-os-d" data-i18n-locale="en">The system that runs in this machine. A few systems need the hardware of their time: Windows 95 measures the processor with a delay loop and stops at its logo when that loop runs too fast, so it gets a slower one. Other changes nothing. Takes effect when the machine starts</template>
+  <template data-i18n-for="guest-os-d" data-i18n-locale="de">Das System, das in dieser Maschine läuft. Einige Systeme brauchen die Hardware ihrer Zeit: Windows 95 misst den Prozessor mit einer Warteschleife und bleibt an seinem Logo stehen, wenn sie zu schnell läuft, und bekommt deshalb eine langsamere. „Anderes“ ändert nichts. Wirkt beim Start der Maschine</template>
+  <template data-i18n-for="guest-os-other" data-i18n-locale="en">Other</template>
+  <template data-i18n-for="guest-os-other" data-i18n-locale="de">Anderes</template>
   <template data-i18n-for="proc-count" data-i18n-locale="en">Processors</template>
   <template data-i18n-for="proc-count" data-i18n-locale="de">Prozessoren</template>
-  <template data-i18n-for="proc-count-d" data-i18n-locale="en">One processor, run by the emulator in WebAssembly</template>
-  <template data-i18n-for="proc-count-d" data-i18n-locale="de">Ein Prozessor, vom Emulator in WebAssembly
-    ausgeführt</template>
+  <template data-i18n-for="proc-count-d" data-i18n-locale="en">Two need a guest set up for them: Windows XP with its multiprocessor kernel (guest tools CD, DRIVERS\SMP). Windows 95, 98 and ME and DOS use one, so a machine with one of them as its guest system has one. Takes effect when the machine starts</template>
+  <template data-i18n-for="proc-count-d" data-i18n-locale="de">Zwei brauchen einen dafür eingerichteten Gast: Windows XP mit seinem Mehrprozessor-Kernel (Gast-Tools-CD, DRIVERS\SMP). Windows 95, 98 und ME sowie DOS nutzen einen, deshalb hat eine Maschine mit einem davon als Gastsystem einen. Wirkt beim Start der Maschine</template>
+  <template data-i18n-for="proc-parallel" data-i18n-locale="en">Processors in parallel</template>
+  <template data-i18n-for="proc-parallel" data-i18n-locale="de">Prozessoren parallel</template>
+  <template data-i18n-for="proc-parallel-d" data-i18n-locale="en">Each processor runs on a thread of this computer of its own. Off, they take turns on one thread: slower, for comparisons. Takes effect when the machine starts</template>
+  <template data-i18n-for="proc-parallel-d" data-i18n-locale="de">Jeder Prozessor läuft auf einem eigenen Thread dieses Computers. Aus wechseln sie sich auf einem Thread ab: langsamer, für Vergleiche. Wirkt beim Start der Maschine</template>
   <template data-i18n-for="proc-threads" data-i18n-locale="en">Threads</template>
   <template data-i18n-for="proc-threads" data-i18n-locale="de">Threads</template>
   <template data-i18n-for="proc-threads-d" data-i18n-locale="en">Threads of this computer that share the graphics card's drawing with the machine's own. Takes effect when the machine starts</template>
@@ -3071,6 +3108,8 @@
   <template data-i18n-for="msg-snapshot-opening" data-i18n-locale="en">Opening the snapshot</template>
   <template data-i18n-for="msg-snapshot-opening" data-i18n-locale="de">Der Schnappschuss wird geöffnet</template>
   <template data-i18n-for="msg-snapshot-saved" data-i18n-locale="en">Snapshot saved</template>
+  <template data-i18n-for="msg-snapshot-two-processors" data-i18n-locale="en">A snapshot keeps one processor. Set the machine to one processor to save it</template>
+  <template data-i18n-for="msg-snapshot-two-processors" data-i18n-locale="de">Ein Schnappschuss behält einen Prozessor. Stellen Sie die Maschine auf einen Prozessor, um sie zu speichern</template>
   <template data-i18n-for="msg-snapshot-saved" data-i18n-locale="de">Schnappschuss gespeichert</template>
   <template data-i18n-for="msg-trace-start" data-i18n-locale="en">Record a trace for the developers: the machine's CPU, GPU and memory, with a few small screenshots of its screen. Click again to stop and save it (at most 2 minutes)</template>
   <template data-i18n-for="msg-trace-start" data-i18n-locale="de">Ablaufprotokoll für die Entwickler aufzeichnen: CPU, GPU und Speicher der Maschine, mit einigen kleinen Bildschirmfotos. Erneut klicken, um es zu beenden und zu speichern (höchstens 2 Minuten)</template>
